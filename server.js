@@ -2,7 +2,8 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const publicDir = path.join(__dirname, "public");
+// Files are stored in the repository root (the same folder as this file).
+const siteDir = __dirname;
 const mimeTypes = {
   ".html": "text/html; charset=utf-8",
   ".webp": "image/webp",
@@ -23,16 +24,19 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname === "/") pathname = "/index.html";
-  const filePath = path.resolve(publicDir, "." + pathname);
+  const filePath = path.resolve(siteDir, "." + pathname);
 
-  if (!filePath.startsWith(publicDir + path.sep) && filePath !== path.join(publicDir, "index.html")) {
+  // Only serve files from the repository root; block path traversal.
+  if (!filePath.startsWith(siteDir + path.sep)) {
     res.writeHead(403);
     return res.end("Forbidden");
   }
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
-      res.writeHead(err.code === "ENOENT" ? 404 : 500, { "Content-Type": "text/plain; charset=utf-8" });
+      res.writeHead(err.code === "ENOENT" ? 404 : 500, {
+        "Content-Type": "text/plain; charset=utf-8"
+      });
       return res.end(err.code === "ENOENT" ? "Not found" : "Server error");
     }
     res.writeHead(200, {
