@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211d1c">
+  <meta name="description" content="Stroking for Presidemt. One photo. One mission.">
+  <title>Stroking for Presidemt</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(24px, 7vh, 62px) 16px 24px;
+      background: #211d1c;
+      color: #fff4e8;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main {
+      width: min(100%, 550px);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 520px;
+      font-size: clamp(2.35rem, 8vw, 3.8rem);
+      line-height: .96;
+      font-weight: 900;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 0 #583b33, 0 7px 15px rgba(0,0,0,.35);
+    }
+    .photo-shell {
+      padding: 9px;
+      border: 1px solid #77716e;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #393331, #100f0f);
+      box-shadow: 0 5px 0 rgba(0,0,0,.55), 0 16px 35px rgba(0,0,0,.35),
+                  inset 0 1px 2px rgba(255,255,255,.15);
+    }
+    .photo-inner {
+      overflow: hidden;
+      border: 1px solid #090909;
+      border-radius: 10px;
+      background: #705b50;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,.3);
+    }
+    .photo-inner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1.78 / 1;
+      object-fit: cover;
+    }
+    @media (max-width: 420px) {
+      body { padding-top: 34px; }
+      h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
+      .photo-shell { padding: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Stroking for<br>Presidemt</h1>
+    <div class="photo-shell">
+      <div class="photo-inner">
+        <img src="/assets/president-photo.webp" alt="President Strokingpickles profile photo">
+      </div>
+    </div>
+  </main>
+</body>
+</html>
