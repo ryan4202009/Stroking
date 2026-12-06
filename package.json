@@ -1,0 +1,9 @@
+{
+  "name": "stroking-for-presidemt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A one-page photo website for Railway",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
